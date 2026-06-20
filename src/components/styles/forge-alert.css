@@ -1,0 +1,200 @@
+/* Contenedor absoluto que cubre la pantalla igual que el loading */
+.forge-alert-overlay {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 10000;
+    pointer-events: none;
+    font-family: var(--first-font);
+}
+
+.forge-alert-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 320px;
+    max-width: 420px;
+    padding: 16px 48px 16px 20px;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 6px;
+    box-sizing: border-box;
+    pointer-events: auto;
+    overflow: hidden;
+
+    animation: alertSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* --- ICONO DEL ESTADO --- */
+.alert-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* --- BLOQUE DE TEXTO --- */
+.alert-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.alert-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.alert-message {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* --- BOTÓN CERRAR --- */
+.alert-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.alert-close-btn:hover {
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+/* --- BARRA DE PROGRESO DE CIERRE --- */
+.alert-progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    transform-origin: left;
+    animation: alertProgress linear forwards;
+}
+
+/* =========================================
+   VARIACIONES DE COLOR (TEMÁTICA FORJA)
+   ========================================= */
+
+/* Tipo 1 - Aceptada (Blanco Limpio de Alta Intensidad) */
+.alert-success {
+    border-left: 4px solid #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.alert-success .alert-title {
+    color: #ffffff;
+}
+
+.alert-success .alert-icon-wrapper {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+.alert-success .alert-progress-bar {
+    background: #ffffff;
+}
+
+/* Tipo 2 - Rechazo (Rojo Fuego Institucional) */
+.alert-error {
+    border-left: 4px solid #ff3333;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 51, 51, 0.25);
+}
+
+.alert-error .alert-title {
+    color: #ff4d4d;
+}
+
+.alert-error .alert-icon-wrapper {
+    background: rgba(255, 51, 51, 0.15);
+    color: #ff3333;
+    border: 1px solid #ff3333;
+}
+
+.alert-error .alert-progress-bar {
+    background: #ff3333;
+}
+
+/* Tipo 3 - Pendiente (Oro / Brasa Líquida) */
+.alert-pending {
+    border-left: 4px solid #ff9900;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 153, 0, 0.2);
+}
+
+.alert-pending .alert-title {
+    color: #ffaa11;
+}
+
+.alert-pending .alert-icon-wrapper {
+    background: rgba(255, 153, 0, 0.15);
+    color: #ff9900;
+    border: 1px solid #ff9900;
+}
+
+.alert-pending .alert-progress-bar {
+    background: #ff9900;
+}
+
+/* Tipo 4 - Warning (Amarillo Chispa Brillante) */
+.alert-warning {
+    border-left: 4px solid #ffcc00;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 204, 0, 0.2);
+}
+
+.alert-warning .alert-title {
+    color: #ffcc00;
+}
+
+.alert-warning .alert-icon-wrapper {
+    background: rgba(255, 204, 0, 0.15);
+    color: #ffcc00;
+    border: 1px solid #ffcc00;
+}
+
+.alert-warning .alert-progress-bar {
+    background: #ffcc00;
+}
+
+/* =========================================
+   ANIMACIONES (KEYFRAMES)
+   ========================================= */
+
+@keyframes alertSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes alertProgress {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}

@@ -1,0 +1,316 @@
+.container-login-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    color: #fff;
+    background: linear-gradient(135deg, #000000, rgba(255, 255, 255, 0.15));
+}
+
+/* Asegura que el contenedor del login sea el padre posicionado */
+.container-login-main {
+    position: relative;
+    /* CRUCIAL para que las partículas no se salgan de este contenedor */
+}
+
+/* Asegurar que el login form quede por encima de las partículas */
+.container-login-form-main {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- KEYFRAMES DE LA CAÍDA --- */
+@keyframes fallAndFade {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: var(--max-opacity, 0.7);
+        /* Toma su brillo al bajar un poco */
+    }
+
+    75% {
+        opacity: var(--max-opacity, 0.7);
+        /* Se mantiene encendida la mayor parte del viaje */
+    }
+
+    100% {
+        /* Cae un 85% de la altura de la pantalla (viewport height) y se desvanece por completo */
+        transform: translateY(85vh);
+        opacity: 0;
+    }
+}
+
+.container-login-form-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 450px;
+    padding: 1rem 0;
+    color: #ffffff;
+}
+
+.container-wellcome-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+}
+
+.container-egc-img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin-bottom: 1rem;
+
+    animation: rotateDashed 60s linear infinite;
+}
+
+.container-egc-img img {
+    width: 240px;
+    height: auto;
+    border-radius: 50%;
+    object-fit: contain;
+    animation: antiRotate 60s linear infinite;
+    scale: 1.45;
+}
+
+.container-egc-img::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.4);
+    box-sizing: border-box;
+
+    animation: introScaleAndFade 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transform-origin: center;
+    scale: 1.4;
+}
+
+@keyframes introScaleAndFade {
+    0% {
+        transform: scale(2);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+
+@keyframes rotateDashed {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes antiRotate {
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 15px;
+    font-family: var(--first-font);
+    padding: 1rem;
+    align-items: center;
+
+    opacity: 0;
+    box-shadow: 0 0 0 0 transparent;
+    animation:
+        fadeInForm 1.2s cubic-bezier(0.25, 1, 0.5, 1) 1s forwards,
+        pulseGlow 1s ease-in-out 1.5s forwards alternate;
+}
+
+@keyframes fadeInForm {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 10px 1px rgba(255, 255, 255, 0.6);
+        border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 25px 4px rgba(255, 255, 255, 0.95),
+            inset 0 0 10px 1px rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.9);
+    }
+
+    100% {
+        box-shadow: 0 0 15px 2px rgba(255, 255, 255, 0.7);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+}
+
+.container-wellcome-main>span {
+    font-family: var(--first-font);
+    font-size: clamp(1rem, 10vw, 3rem);
+}
+
+.container-wellcome-main>p {
+    font-family: var(--second-font);
+}
+
+.login-form span,
+.login-form strong,
+.container-wellcome-main p,
+.container-wellcome-main span {
+    color: #ffffff;
+}
+
+.input-container {
+    display: flex;
+    width: 100%;
+}
+
+.container-egc-img::after {
+    border: 2px dashed rgba(255, 255, 255, 0.5);
+}
+
+.lines-progress-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    gap: 6px;
+    margin-top: 10px;
+    box-sizing: border-box;
+}
+
+.progress-line {
+    flex: 1;
+    height: 3px;
+    background-color: #ffffff;
+    opacity: 0.15;
+    border-radius: 2px;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease;
+}
+
+.progress-line.active {
+    opacity: 1;
+    transform: scaleY(1.3);
+}
+
+.btn-login-submit {
+    position: relative;
+    padding: 12px 24px;
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: color 0.4s ease;
+    z-index: 1;
+    width: 100%;
+}
+
+.btn-login-submit::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 0;
+    background-color: #ffffff;
+    transition: height 0.4s ease;
+    z-index: -1;
+}
+
+.btn-login-submit:hover::before {
+    height: 100%;
+}
+
+.btn-login-submit:hover {
+    color: #000000;
+}
+
+.btn-login-submit:active {
+    transform: translateY(2px);
+}
+
+.login-form>strong {
+    font-size: clamp(1.4rem, 10vw, 2.5rem);
+}
+
+.login-form>p {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+@media screen and (min-width: 1024px) {
+    .container-login-form-main {
+        flex-direction: row;
+        max-width: 1000px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4rem 0;
+        gap: 4rem;
+    }
+
+    .container-wellcome-main,
+    .login-form {
+        flex: 1;
+    }
+
+    .container-wellcome-main {
+        padding-right: 2rem;
+        gap: 5px;
+    }
+
+    .container-egc-img {
+        width: 320px;
+        height: 320px;
+    }
+
+    .container-egc-img img {
+        width: 300px;
+    }
+
+    .login-form {
+        padding: 3rem 2rem;
+    }
+}

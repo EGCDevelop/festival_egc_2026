@@ -1,0 +1,268 @@
+.container-invitation-main-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    color: #fff;
+    background: linear-gradient(135deg, #000000, rgba(255, 255, 255, 0.15));
+}
+
+.container-wellcome-band-name {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 750px;
+    padding: 1rem 0;
+    color: #ffffff;
+    z-index: 1;
+}
+
+.container-wellcome-band-name>img {
+    width: 70%;
+    max-width: 150px;
+
+    -webkit-animation: scale-up-center 0.6s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+    animation: scale-up-center 0.6s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+}
+
+.container-wellcome-band-name>p {
+    font-family: var(--second-font);
+    font-size: clamp(1rem, 5vw, 1.2rem);
+    text-align: center;
+}
+
+.container-wellcome-band-name>p:nth-child(2) {
+    -webkit-animation: scale-up-center 0.6s cubic-bezier(0.390, 0.575, 0.565, 1.000) .2s both;
+    animation: scale-up-center 0.6s cubic-bezier(0.390, 0.575, 0.565, 1.000) .2s both;
+}
+
+.container-wellcome-band-name>p:nth-child(4) {
+    -webkit-animation: scale-up-center 0.6s cubic-bezier(0.390, 0.575, 0.565, 1.000) .4s both;
+    animation: scale-up-center 0.6s cubic-bezier(0.390, 0.575, 0.565, 1.000) .4s both;
+}
+
+.container-wellcome-band-name>strong {
+    font-family: var(--first-font);
+    font-size: clamp(2.2rem, 11vw, 4rem);
+    text-align: center;
+
+    -webkit-animation: scale-up-center 0.6s cubic-bezier(0.390, 0.575, 0.565, 1.000) .3s both;
+    animation: scale-up-center 0.6s cubic-bezier(0.390, 0.575, 0.565, 1.000) .3s both;
+}
+
+.container-wellcome-band-buttons {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
+}
+
+.container-wellcome-band-buttons>button {
+    padding: 1.2rem 1rem;
+    font-family: var(--second-font);
+    cursor: pointer;
+    width: 100%;
+    max-width: 250px;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s ease;
+    z-index: 1;
+}
+
+.container-wellcome-band-buttons>button:nth-child(2) {
+    background-color: #fff;
+    color: #000;
+    box-shadow: 0 0 0px 1px #fff;
+
+    -webkit-animation: scale-up-center 0.6s cubic-bezier(0.390, 0.575, 0.565, 1.000) .5s both;
+    animation: scale-up-center 0.6s cubic-bezier(0.390, 0.575, 0.565, 1.000) .5s both;
+}
+
+.container-wellcome-band-buttons>button:nth-child(2)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 0;
+    background-color: #000;
+    color: #fff;
+    transition: height 0.4s ease;
+    z-index: -1;
+}
+
+.container-wellcome-band-buttons>button:nth-child(2):hover::before {
+    height: 100%;
+    color: #fff;
+}
+
+.container-wellcome-band-buttons>button:nth-child(2):hover {
+    color: #fff;
+}
+
+.container-wellcome-band-buttons>button:nth-child(1) {
+    box-shadow: 0 0 0px 1px #b8b8b8;
+    color: #fff;
+
+    -webkit-animation: scale-up-center 0.6s cubic-bezier(0.390, 0.575, 0.565, 1.000) .5s both;
+    animation: scale-up-center 0.6s cubic-bezier(0.390, 0.575, 0.565, 1.000) .5s both;
+}
+
+.container-wellcome-band-buttons>button:nth-child(1):hover {
+    box-shadow: 0 0 0px 2px #fff;
+}
+
+/* inicio formulario cancelado */
+.form-cancel-guest {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 550px;
+    padding: 1rem 0;
+    color: #ffffff;
+    box-shadow: 0 0 5px 1px #b8b8b8;
+    padding: 1.5rem 1rem;
+    border-radius: 10px;
+    z-index: 1;
+
+    -webkit-animation: scale-up-center 1s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+    animation: scale-up-center 1s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+}
+
+.form-cancel-guest>p {
+    font-family: var(--second-font);
+    font-size: clamp(1rem, 5vw, 1.2rem);
+    text-align: center;
+}
+
+.form-cancel-guest>strong {
+    font-family: var(--first-font);
+    font-size: clamp(1.5rem, 8vw, 2rem);
+    text-align: center;
+}
+
+.container-input-form-cancel-guest {
+    width: 100%;
+    display: flex;
+}
+
+/* fin formulario cancelado */
+
+/* inicio formulario aceptar */
+.form-accept-guest {
+    width: 100%;
+    max-width: 850px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem;
+}
+
+.form-accept-guest>p {
+    font-family: var(--second-font);
+    font-size: clamp(1rem, 5vw, 1.2rem);
+    text-align: center;
+    -webkit-animation: scale-up-center 1s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+    animation: scale-up-center 1s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+}
+
+.form-accept-guest>strong {
+    font-family: var(--first-font);
+    font-size: clamp(1.5rem, 8vw, 3rem);
+    text-align: center;
+
+    -webkit-animation: scale-up-center 1s cubic-bezier(0.390, 0.575, 0.565, 1.000) 0.2s both;
+    animation: scale-up-center 1s cubic-bezier(0.390, 0.575, 0.565, 1.000) 0.2s both;
+}
+
+.container-main-accept-form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 850px;
+    padding: 1rem 0;
+    color: #ffffff;
+    box-shadow: 0 0 5px 1px #b8b8b8;
+    padding: 1.5rem 1rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+    z-index: 1;
+    -webkit-animation: scale-up-center 1s cubic-bezier(0.390, 0.575, 0.565, 1.000) 0.3s both;
+    animation: scale-up-center 1s cubic-bezier(0.390, 0.575, 0.565, 1.000) 0.3s both;
+}
+
+.container-input-accept-form {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1rem;
+    -webkit-animation: scale-up-center 1s cubic-bezier(0.390, 0.575, 0.565, 1.000) 0.4s both;
+    animation: scale-up-center 1s cubic-bezier(0.390, 0.575, 0.565, 1.000) 0.4s both;
+}
+
+.container-main-accept-form>p {
+    font-family: var(--first-font);
+    font-size: clamp(1rem, 5vw, 1.5rem);
+    text-align: center;
+}
+
+/* fin formulario aceptar */
+
+@media screen and (min-width: 760px) {
+    .container-wellcome-band-buttons {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .container-input-accept-form {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        column-gap: 3rem;
+        padding: 2rem 1.5rem;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .container-wellcome-band-buttons {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container-wellcome-band-buttons>button {
+        padding: 0.8rem;
+        font-family: var(--second-font);
+        cursor: pointer;
+    }
+
+    /* inicio formulario cancelado */
+    .form-cancel-guest {
+        padding: 2.5rem 3rem;
+        gap: 2rem;
+    }
+
+    /* fin formulario cancelado */
+
+    /* inicio formulario aceptar */
+    .container-input-accept-form {
+        gap: 2rem;
+    }
+
+    /* fin formulario aceptar */
+
+}

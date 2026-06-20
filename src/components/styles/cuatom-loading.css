@@ -1,0 +1,389 @@
+.container-custom-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, .9);
+    z-index: 1001;
+}
+
+/* --- ESCENARIO GENERAL --- */
+.forge-loader-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle, #110303 0%, #000000 100%);
+    /* Fondo negro con un sutil centro rojizo profundo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Maneja el sismo general en sincronía con el golpe */
+.forge-screen-shake {
+    animation: screenVibration 1.4s cubic-bezier(.36, .07, .19, .97) infinite;
+}
+
+.forge-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 250px;
+    height: 250px;
+}
+
+/* --- CINEMÁTICA DEL MARTILLO --- */
+.forge-hammer-arm {
+    position: absolute;
+    top: 10px;
+    left: 35px;
+    width: 70px;
+    height: 70px;
+    transform-origin: bottom left;
+    /* Animación fluida de carga, azote y retención */
+    animation: premiumStrike 1.4s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+.hammer-svg {
+    width: 100%;
+    height: 100%;
+    fill: #ffffff;
+    /* Efecto de metal pulido brillante */
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8)) drop-shadow(0 0 15px #ff3333);
+}
+
+/* --- EL YUNQUE (BRASA INCANDESCENTE) --- */
+.forge-anvil {
+    position: absolute;
+    bottom: 60px;
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.anvil-top {
+    position: relative;
+    width: 120px;
+    height: 24px;
+    background-color: #1a1a1a;
+    border-bottom: 4px solid #ff2a00;
+    border-radius: 4px 20px 2px 2px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(255, 42, 0, 0.5);
+}
+
+/* Núcleo térmico que reacciona al golpe */
+.anvil-hot-core {
+    position: absolute;
+    top: 0;
+    left: 20%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff3300, #ffcc00, #ff3300);
+    filter: blur(4px);
+    animation: coreGlow 1.4s linear infinite;
+}
+
+.anvil-body {
+    width: 70px;
+    height: 35px;
+    background-color: #111111;
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- ONDA DE CHOQUE --- */
+.forge-shockwave {
+    position: absolute;
+    bottom: 80px;
+    /* Justo en la superficie del yunque */
+    width: 10px;
+    height: 2px;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, 1) 0%, rgba(255, 204, 0, 0.5) 40%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    animation: shockwaveExpand 1.4s ease-out infinite;
+}
+
+/* --- ESTELA DE CHISPAS EN RÁFAGA --- */
+.sparks-blast {
+    position: absolute;
+    bottom: 84px;
+    width: 10px;
+    height: 10px;
+}
+
+.heavy-spark {
+    position: absolute;
+    width: 3px;
+    height: 12px;
+    /* Forma alargada (estela de velocidad) */
+    background: linear-gradient(to top, rgba(255, 51, 0, 0), #ffcc00 80%, #ffffff);
+    border-radius: 30%;
+    opacity: 0;
+}
+
+/* Direcciones balísticas de la ráfaga de chispas */
+.spark-left-1 {
+    animation: blastLeft1 1.4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+
+.spark-left-2 {
+    animation: blastLeft2 1.4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+
+.spark-center {
+    width: 4px;
+    height: 16px;
+    animation: blastCenter 1.4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+
+.spark-right-1 {
+    animation: blastRight1 1.4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+
+.spark-right-2 {
+    animation: blastRight2 1.4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+
+.forge-text {
+    position: absolute;
+    bottom: 0;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.forge-text span {
+    color: #ffcc00;
+    animation: textFireGlow 2s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   KEYFRAMES (FÍSICA ULTRA FLUIDA Y CINEMÁTICA)
+   ========================================= */
+
+/* 1. ANIMACIÓN DEL MARTILLO (1.4s por ciclo) */
+@keyframes premiumStrike {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    15% {
+        transform: rotate(8deg);
+    }
+
+    45% {
+        transform: rotate(-75deg);
+    }
+
+    52% {
+        transform: rotate(-70deg);
+    }
+
+    56% {
+        transform: rotate(3deg);
+    }
+
+    62% {
+        transform: rotate(-12deg);
+    }
+
+    72% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes screenVibration {
+
+    0%,
+    55%,
+    68%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    56% {
+        transform: translate(-4px, 3px) rotate(-1deg);
+    }
+
+    58% {
+        transform: translate(4px, -2px) rotate(1deg);
+    }
+
+    60% {
+        transform: translate(-3px, -1px) rotate(0deg);
+    }
+
+    62% {
+        transform: translate(2px, 2px) rotate(0deg);
+    }
+
+    64% {
+        transform: translate(-1px, -1px) rotate(0deg);
+    }
+
+    66% {
+        transform: translate(0px, 0px) rotate(0deg);
+    }
+}
+
+@keyframes shockwaveExpand {
+
+    0%,
+    55% {
+        width: 10px;
+        height: 2px;
+        opacity: 0;
+    }
+
+    56% {
+        opacity: 1;
+    }
+
+    75% {
+        width: 160px;
+        height: 30px;
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes coreGlow {
+
+    0%,
+    55%,
+    100% {
+        background: linear-gradient(90deg, #ff3300, #b32400, #ff3300);
+        filter: blur(4px);
+    }
+
+    56% {
+        background: #ffffff;
+        filter: blur(1px);
+    }
+
+    /* Se vuelve blanco puro por la presión */
+    60% {
+        background: linear-gradient(90deg, #ffcc00, #ffea00, #ffcc00);
+        filter: blur(2px);
+    }
+}
+
+@keyframes blastLeft1 {
+
+    0%,
+    55% {
+        transform: translate(0, 0) rotate(45deg) scale(1);
+        opacity: 0;
+    }
+
+    56% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-70px, -40px) rotate(90deg) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes blastLeft2 {
+
+    0%,
+    55% {
+        transform: translate(0, 0) rotate(25deg) scale(1);
+        opacity: 0;
+    }
+
+    56% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-45px, -75px) rotate(-20deg) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes blastCenter {
+
+    0%,
+    55% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 0;
+    }
+
+    56% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(0px, -110px) rotate(180deg) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes blastRight1 {
+
+    0%,
+    55% {
+        transform: translate(0, 0) rotate(-25deg) scale(1);
+        opacity: 0;
+    }
+
+    56% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(45px, -75px) rotate(20deg) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes blastRight2 {
+
+    0%,
+    55% {
+        transform: translate(0, 0) rotate(-45deg) scale(1);
+        opacity: 0;
+    }
+
+    56% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(70px, -40px) rotate(-90deg) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes textFireGlow {
+    from {
+        text-shadow: 0 0 4px #ff3300;
+        color: #ffcc00;
+    }
+
+    to {
+        text-shadow: 0 0 15px #ffcc00, 0 0 2px #ffffff;
+        color: #ffffff;
+    }
+}
