@@ -6,9 +6,12 @@ import { store } from "./store/store"
 function App() {
   return (
     <Provider store={store}>
-      <BrowserRouter>
+      <BrowserRouter basename="/festival2026">
         <AppRouter />
       </BrowserRouter>
+      {/* <BrowserRouter>
+        <AppRouter />
+      </BrowserRouter> */}
     </Provider>
   )
 }

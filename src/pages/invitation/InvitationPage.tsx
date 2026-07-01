@@ -9,9 +9,10 @@ import type { IInvitation } from '../../interface/IInvitation';
 import { useInvitationStore } from '../../hooks/useInvitationStore';
 import { ForgingSequence } from '../../components/ForgingSequence';
 import './styles/invitation-page.css';
+import { useNavigate } from 'react-router-dom';
 
 export const InvitationPage = () => {
-  const { user } = useAuthStore();
+  const { user, startLogout } = useAuthStore();
   const {
     errorMessageInvitationSlice,
     invitationCreated,
@@ -185,12 +186,16 @@ export const InvitationPage = () => {
     AcceptInvitation(formData);
   }
 
+  const navigate = useNavigate();
+
   const handleForgingComplete = () => {
     setShowForging(false);
     if (invitationCreated) {
-      sessionStorage.removeItem("egc-festival");
-      window.location.href = "/";
-    } else if (errorMessageInvitationSlice) { 
+      //sessionStorage.removeItem("egc-festival");
+      startLogout();
+      //window.location.href = "/";
+      navigate("/");
+    } else if (errorMessageInvitationSlice) {
       window.alert(`No se pudo completar el guardado: ${errorMessageInvitationSlice}`);
     }
   };
